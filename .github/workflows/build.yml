@@ -1,0 +1,13 @@
+name: Build iPhone app
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -project Spearfall.xcodeproj -target Spearfall -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out" build
+      - run: mkdir Payload && cp -R out/Spearfall.app Payload/ && zip -qr Spearfall.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Spearfall-ipa
+          path: Spearfall.ipa
